@@ -12,7 +12,7 @@ export default function LandingPage() {
     const checkAuth = async () => {
       try {
         // First check identity login status
-        const loginRes = await fetch('/auth/login/status')
+        const loginRes = await fetch('/auth/google/status')
         const loginData = await loginRes.json()
         if (loginData?.logged_in) {
           // If logged in, also check calendar connect
@@ -32,7 +32,7 @@ export default function LandingPage() {
   const connectToGoogle = async () => {
     try {
       setIsConnecting(true)
-      const response = await fetch('/auth/login')
+      const response = await fetch('/auth/google')
       const data = await response.json()
       if (data.authorization_url) {
         window.open(data.authorization_url, '_blank', 'width=500,height=600')

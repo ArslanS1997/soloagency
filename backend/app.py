@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
+from pathlib import Path
 
 from routes.chat_routes import router as chat_router
 from routes.auth_routes import router as auth_router
@@ -8,10 +9,11 @@ from routes.meeting_routes import router as meetings_router
 from routes.notes_routes import router as notes_router
 from routes.leads_routes import router as leads_router
 
-from backend.database.db import engine, should_auto_create_tables
-from backend.database.models import Base
+from database.db import engine, should_auto_create_tables
+from database.models import Base
 
-load_dotenv()
+# Load env from backend/.env regardless of working directory
+load_dotenv(dotenv_path=Path(__file__).with_name('.env'))
 
 app = FastAPI(title="Agency Tools API", version="1.0.0")
 

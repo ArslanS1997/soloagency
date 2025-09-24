@@ -8,7 +8,7 @@ export default function ProtectedRoute({ children }: { children: JSX.Element }) 
   useEffect(() => {
     const check = async () => {
       try {
-        const res = await fetch('/auth/login/status')
+        const res = await fetch('/auth/google/status')
         const data = await res.json()
         setLoggedIn(Boolean(data?.logged_in))
       } catch {
